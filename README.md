@@ -1,6 +1,6 @@
 # zenn-contents
 
-[Zenn](https://zenn.dev/busaiku0084) に投稿している記事のリポジトリです。GitHub 連携でデプロイしているので、`main` に push した記事がそのまま Zenn に反映されます。
+[Zenn](https://zenn.dev/busaiku0084) のコンテンツ（記事・本・画像）を管理するリポジトリです。Zenn の GitHub 連携でデプロイしているので、`main` に入った変更がそのまま Zenn に反映されます。
 
 ## 構成
 
@@ -45,8 +45,8 @@ npm install
 3. チェックする
 
    ```sh
-   npm run validate   # front matter の検証
-   npm run lint       # textlint
+   npm run validate -- articles/xxx.md   # front matter の検証
+   npx textlint articles/xxx.md          # 日本語の lint
    ```
 
    Claude Code を使っている場合は、文章レビューとファクトチェックを skill で実行できます。
@@ -59,6 +59,12 @@ npm install
 
 4. `published: true` にして PR を作り、`main` にマージすると公開されます
 
+## 記事を非公開にしたいとき
+
+`articles/` からファイルを削除しても、Zenn 上の記事は消えません。非公開にしたいときは `published: false` にして `main` に反映します。完全に削除したい場合は、ファイルを削除したうえで Zenn のダッシュボードからも削除します。
+
+また、ファイル名（slug）を変えると Zenn では別の記事として扱われるので、公開済みの記事のファイル名は変えないでください。
+
 ## npm scripts
 
 | コマンド | 内容 |
@@ -66,8 +72,8 @@ npm install
 | `npm run preview` | ローカルでプレビュー（http://localhost:8000） |
 | `npm run new:article` | 新しい記事を作成 |
 | `npm run list` | 記事の一覧を表示 |
-| `npm run validate` | front matter を検証 |
-| `npm run lint` / `npm run lint:fix` | textlint の実行 / 自動修正 |
+| `npm run validate` | front matter を検証（引数なしで全記事） |
+| `npm run lint` / `npm run lint:fix` | 全記事に textlint を実行 / 自動修正（既存記事の指摘も出ます） |
 
 ## CI
 
