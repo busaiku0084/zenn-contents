@@ -24,5 +24,18 @@
       "Bash(git push -f:*)",
       "Bash(git push --force:*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "t=$(gh auth token --user busaiku0084 2>/dev/null) && [ -n \"$CLAUDE_ENV_FILE\" ] && echo \"export GH_TOKEN=$t\" >> \"$CLAUDE_ENV_FILE\" || echo '{\"systemMessage\": \"gh の busaiku0084 アカウントのトークンを取得できませんでした（gh auth login で追加してください）\"}'",
+            "statusMessage": "gh を busaiku0084 アカウントに固定"
+          }
+        ]
+      }
+    ]
   }
 }

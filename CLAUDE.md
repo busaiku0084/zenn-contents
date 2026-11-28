@@ -53,6 +53,9 @@ published_at: "2026-01-01 09:00"  # 任意。予約公開に使う
 
 ## Git
 
+- **このリポジトリでは GitHub アカウント `busaiku0084` だけを使う**。業務用アカウント（`aice-ohashi` など）で issue・PR・コメントを作らない
+  - `.claude/settings.json` の SessionStart フックで `GH_TOKEN` に `busaiku0084` のトークンを設定している
+  - `gh` を実行する前に `gh api user --jq .login` が `busaiku0084` を返すか確認し、違えば `GH_TOKEN=$(gh auth token --user busaiku0084) gh ...` の形で実行する。`gh auth switch` は他のリポジトリにも影響するので使わない
 - 作業はブランチを切って PR を作る。`main` への直接 push はしない
 - コミットメッセージは日本語で、何をしたかが分かるように書く（例: 「Docker 記事の実行結果を追加」）
 - PR を作ると GitHub Actions で front matter 検証と変更記事の textlint が走る
