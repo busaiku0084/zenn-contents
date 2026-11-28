@@ -1,7 +1,7 @@
 {
-  "name": "zenn-articles",
+  "name": "zenn-contents",
   "private": true,
-  "description": "busaiku0084 の Zenn 記事を管理するリポジトリ",
+  "description": "busaiku0084 の Zenn コンテンツ（記事・本・画像）を管理するリポジトリ",
   "type": "module",
   "engines": {
     "node": ">=22"
