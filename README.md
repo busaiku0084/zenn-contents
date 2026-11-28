@@ -1,4 +1,4 @@
-# zenn-articles
+# zenn-contents
 
 [Zenn](https://zenn.dev/busaiku0084) に投稿している記事のリポジトリです。GitHub 連携でデプロイしているので、`main` に push した記事がそのまま Zenn に反映されます。
 
