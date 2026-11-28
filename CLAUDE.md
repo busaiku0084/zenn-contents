@@ -36,6 +36,7 @@ published_at: "2026-01-01 09:00"  # 任意。予約公開に使う
 
 - 記事を新規作成するときは `zenn new:article` を直接使わず `npm run new:article` を使う（命名規則を守るため）
 - 既存記事のファイル名（slug）は変更しない。Zenn 上の URL が変わり、別記事扱いになる
+- `articles/` からファイルを削除しても Zenn 上の記事は消えない。非公開にしたいときは `published: false` にする
 - `published` を `true` にする、`published_at` を変えるなど **公開状態に関わる変更はユーザーの明示的な指示があるときだけ** 行う
 - 公開済み記事の本文を直すときは、変更範囲をユーザーに確認してから行う
 - 文体は `docs/writing-guide.md` に従う。とくに装飾絵文字・定型の締め・誇張表現は使わない
@@ -53,7 +54,7 @@ published_at: "2026-01-01 09:00"  # 任意。予約公開に使う
 
 ## Git
 
-- **このリポジトリでは GitHub アカウント `busaiku0084` だけを使う**。業務用アカウント（`aice-ohashi` など）で issue・PR・コメントを作らない
+- **このリポジトリでは GitHub アカウント `busaiku0084` だけを使う**。他のアカウント（業務用など）で issue・PR・コメントを作らない
   - `.claude/settings.json` の SessionStart フックで `GH_TOKEN` に `busaiku0084` のトークンを設定している
   - `gh` を実行する前に `gh api user --jq .login` が `busaiku0084` を返すか確認し、違えば `GH_TOKEN=$(gh auth token --user busaiku0084) gh ...` の形で実行する。`gh auth switch` は他のリポジトリにも影響するので使わない
 - 作業はブランチを切って PR を作る。`main` への直接 push はしない
